@@ -552,6 +552,15 @@ html[data-theme="dark"] .btn-primary { color: #0c0a2a; }
   .crosslink-grid.cols-6 { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* 자매 계산기 7열 (8호 추가) */
+.crosslink-grid.cols-7 { grid-template-columns: 1fr; }
+@media (min-width: 720px) {
+  .crosslink-grid.cols-7 { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) {
+  .crosslink-grid.cols-7 { grid-template-columns: repeat(4, 1fr); }
+}
+
 /* ---------- Guide ---------- */
 .guide { margin: 40px 0 10px; }
 .section-title { margin: 0 0 14px; font-size: 21px; font-weight: 800; letter-spacing: -.025em; }
