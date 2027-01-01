@@ -441,12 +441,11 @@ test('31) 알 수 없는 ref는 정제 후 source=ref · medium=referral', () =>
   assert.equal(C.cleanParam('<script>alert(1)</script>'), 'script_alert_1_script');
 });
 
-test('32) buildCtaUrl: 크몽 링크 + utm 4종(utm_content={상품ID}_{위치})', () => {
-  const url = C.buildCtaUrl('1019958', 'calc_result', { source: 'threads', medium: 'thread_0101', campaign: 'youth_savings_2027' });
-  assert.equal(url, 'https://kmong.com/gig/1019958?utm_source=threads&utm_medium=thread_0101&utm_campaign=youth_savings_2027&utm_content=1019958_calc_result');
-  const u2 = C.buildCtaUrl('992409', '', null);
-  assert.ok(u2.indexOf('https://kmong.com/gig/992409?utm_source=direct') === 0);
-  assert.ok(u2.indexOf('utm_content=992409_cta') !== -1);
+test('32) buildCtaUrl: 기존 링크에 utm 4종 자동 부착(utm_content={ID}_{위치})', () => {
+  const url = C.buildCtaUrl('https://example.com/item', 't7', 'calc_result', { source: 'threads', medium: 'thread_0101', campaign: 'youth_savings_2027' });
+  assert.equal(url, 'https://example.com/item?utm_source=threads&utm_medium=thread_0101&utm_campaign=youth_savings_2027&utm_content=t7_calc_result');
+  const u2 = C.buildCtaUrl('https://example.com/item?x=1#top', 't7', '', null);
+  assert.equal(u2, 'https://example.com/item?x=1&utm_source=direct&utm_medium=organic&utm_campaign=youth_savings_2027&utm_content=t7_cta#top');
 });
 
 /* ---------- 결과 ---------- */

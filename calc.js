@@ -377,8 +377,9 @@
   }
 
   /* =========================================================
-     유입 경로(?ref=·utm_*) → 크몽 CTA UTM 자동 부착
+     유입 경로(?ref=·utm_*) → CTA 링크 UTM 자동 부착
      개인정보 수집 0 · 서버 전송 없음 · sessionStorage에만 임시 저장
+     (현재 7호는 맞춤 매칭된 외부 CTA가 없어 data-cta 앵커는 0개다.)
      ========================================================= */
   var ATTR_CAMPAIGN = 'youth_savings_2027';
   var REF_MAP = {
@@ -445,15 +446,20 @@
     return { ref: '', source: 'direct', medium: 'organic', campaign: ATTR_CAMPAIGN };
   }
 
-  function buildCtaUrl(id, place, attr) {
+  function buildCtaUrl(href, id, place, attr) {
     var cid = cleanParam(id, 20);
     var plc = cleanParam(place, 20) || 'cta';
     var a = attr || { source: 'direct', medium: 'organic', campaign: ATTR_CAMPAIGN };
-    return 'https://kmong.com/gig/' + cid +
-      '?utm_source=' + encodeURIComponent(a.source) +
+    var raw = String(href || '');
+    var hashIdx = raw.indexOf('#');
+    var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);
+    var base = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
+    var sep = base.indexOf('?') === -1 ? '?' : '&';
+    return base + sep +
+      'utm_source=' + encodeURIComponent(a.source) +
       '&utm_medium=' + encodeURIComponent(a.medium) +
       '&utm_campaign=' + encodeURIComponent(a.campaign) +
-      '&utm_content=' + encodeURIComponent(cid + '_' + plc);
+      '&utm_content=' + encodeURIComponent(cid + '_' + plc) + hash;
   }
 
   return {

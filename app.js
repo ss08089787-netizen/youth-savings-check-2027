@@ -133,8 +133,9 @@
   }
 
   /* ---------- 유입 경로 구분(개인정보 수집 0 · 서버 전송 없음) ----------
-     ?ref=thread_0101 같은 값이 붙은 링크로 들어오면 크몽 CTA 링크에
+     ?ref=thread_0101 같은 값이 붙은 링크로 들어오면 data-cta가 붙은 외부 CTA 링크에
      utm_source / utm_medium / utm_campaign / utm_content 를 자동으로 붙인다.
+     (현재 7호는 맞춤 매칭된 외부 CTA가 없어 data-cta 앵커는 0개다.)
      값은 이 브라우저의 sessionStorage에만 임시로 남고 어디로도 보내지 않는다. */
   function loadAttr() {
     var saved = null;
@@ -151,7 +152,7 @@
     $$('a[data-cta]').forEach(function (a) {
       var id = a.getAttribute('data-cta');
       var place = a.getAttribute('data-cta-place') || 'cta';
-      a.href = CALC.buildCtaUrl(id, place, attr);
+      a.href = CALC.buildCtaUrl(a.getAttribute('href'), id, place, attr);
       a.setAttribute('data-cta-ref', attr.ref || 'direct');
     });
     document.documentElement.setAttribute('data-cta-ref', attr.ref || 'direct');

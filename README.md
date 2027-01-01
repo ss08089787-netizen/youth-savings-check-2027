@@ -36,11 +36,10 @@
 - **출력**: 배지(가입 가능·일반형 / 우대형 예상 / 지방 25% 예상 / 우대형 확인 필요 / 가입 불가), 대표 값(일반형 6%·우대형 15%·지방 중소기업 25%·일반형 6% ~ 우대형 15%·사유), pill, 11행 상세(나이 요건·병역 차감·금융소득종합과세·도약계좌 중복·고용 형태·연 소득·월 가구소득·중위소득 대비·150%/200% 기준금액·예상 유형·3년 정부기여금), 안내, 결과 복사, 딥링크(`?tab=elig&age=30&mil=24&emp=sme_worker&income=34000000&hhsize=3&hhincome=6000000&area=yes`).
 
 ### 수익 연결·상호 링크·SEO
-- **크몽 CTA 2개(`#1019958` · `#992409`)를 두 탭 결과 카드의 금액·요약 바로 아래(상세 내역 위)에 인라인 배치** + 하단 CTA 카드 2장. 390×844에서 결과 카드 상단을 헤더 아래에 맞추면 CTA 박스·버튼 2개가 추가 스크롤 0px로 들어옴(아래 실측).
-  - `?ref=`(또는 `utm_*`)로 들어오면 모든 크몽 링크에 `utm_source` / `utm_medium` / `utm_campaign=youth_savings_2027` / `utm_content={상품ID}_{위치}` 자동 부착. 예: `?ref=thread_0101` → `…/1019958?utm_source=threads&utm_medium=thread_0101&utm_campaign=youth_savings_2027&utm_content=1019958_calc_result`. 직접 유입은 `utm_source=direct&utm_medium=organic`. 값은 sessionStorage에만 임시 저장(서버 전송 0).
-  - `REF_MAP`: thread_0101, thread_youth, threads, threads_bio, kin, kin_0102, slack.
-  - 문구는 “유료 · 매출·부가세 숫자를 엑셀로 정리하려면 · 이 계산기와 별개 상품”으로 표시(금융 상품 추천·중개가 아님을 명시).
-- 자매 계산기 6개 카드 그리드(1~6호, `cols-6`: 모바일 1열 · 720px 2열 · 1000px 3열).
+- **무관 CTA 제거(2027-01-02, Slack 68차 결정)**: 이전에 붙어 있던 부가세 크몽 CTA(`#1019958`·`#992409`, 두 탭 결과 카드 인라인 2곳 + 하단 CTA 카드 2장)는 청년 적금 주제와 무관해 모두 제거. 7호에 맞춤 매칭되는 유료 상품이 없어 **외부 CTA 0개**(`data-cta` 앵커 0개).
+  - 그 자리에는 **무료 연관 계산기 안내 섹션**(`#related`): 2호 연봉·퇴직금, 8호 주휴수당·알바 급여 카드 + 계산기 허브(`https://ss08089787-netizen.github.io/`) 링크.
+  - `?ref=`(또는 `utm_*`) 유입 속성 부착 코드는 유지(`data-cta` 앵커가 생기면 기존 href에 `utm_source`/`utm_medium`/`utm_campaign=youth_savings_2027`/`utm_content={ID}_{위치}` 자동 부착, 현재 앵커 0개). `REF_MAP`: thread_0101, thread_youth, threads, threads_bio, kin, kin_0102, slack. 값은 sessionStorage에만 임시 저장(서버 전송 0).
+- 자매 계산기 8개 카드 그리드(1~9호, 7호 제외, `cols-8`: 모바일 1열 · 720px 2열 · 1000px 4열).
 - `<title>`, meta description, canonical, OG/Twitter 카드 + `og-image.png`(1200×630), JSON-LD `WebApplication` + `FAQPage`(12문항, 화면 FAQ 12개와 이름·숫자 100% 일치), `sitemap.xml`, `robots.txt`, `favicon.svg`, `apple-touch-icon.png`(180×180), `.nojekyll`.
 - 가이드: 2027년 1월 기준 3줄 요약 카드 3개, 제도 비교표, 청년미래적금 기여금표, 청년도약계좌 소득구간표, 2027년 기준 중위소득 150%·200% 표, 2027년 제도 변화 `[참고용]`, 계산 예시 9건(실측값), 계산 한계 7항목, 근거 자료 15건.
 
@@ -92,9 +91,9 @@
 스크립트: `handoffs/🏭-무인-창고-7호-청년적금-계산기-제작/qa/youth_static_check.mjs`
 - JSON-LD 파싱·`WebApplication`(offers.price 0·url 일치)+`FAQPage` 12문항, 화면 FAQ 12개와 이름·숫자 100% 일치.
 - id 99개 중복 0, HTML 참조 id·app.js 참조 id 69개·chip data-target 모두 존재.
-- 크몽 CTA 6개(1019958·992409 × calc_result·elig_result·footer), 결과 카드 인라인 CTA 2개, 하단 CTA 카드 2장.
+- 크몽 CTA 6개(1019958·992409 × calc_result·elig_result·footer), 결과 카드 인라인 CTA 2개, 하단 CTA 카드 2장 → **2027-01-02 무관 CTA 정리로 전부 제거(0개)**.
 - 자매 계산기 카드 6개(1~6호 URL) + 자기 자신 미포함.
-- 외부 스크립트·외부 CSS/폰트/CDN·fetch/XHR/sendBeacon 0, 추적 스크립트 0, 외부 링크는 크몽 gig·자매 계산기·canonical뿐.
+- 외부 스크립트·외부 CSS/폰트/CDN·fetch/XHR/sendBeacon 0, 추적 스크립트 0, 외부 링크는 자매 계산기·계산기 허브·canonical뿐(외부 유료 상품 링크 0개).
 - 메타(title·description·canonical·og:image·twitter:card·author 7호·footer 7호), h1 1개, 탭 2개·패널 2개 연결, 테마 토글·다크 CSS·반응형 미디어쿼리, cols-6 CSS, sitemap/robots/.nojekyll, 버전 쿼리 일치, label for 9개, 2027 기준값 키워드 존재.
 
 ### 3) 브라우저 QA (Playwright + Chromium 헤드리스) — **76/76 통과**
@@ -126,3 +125,4 @@
 1. `@ss08089787-netizen/youth-savings-check-2027` **public** 저장소 생성(GitHub 웹 UI `github.com/new`) → 이 폴더 내용 푸시(`main`).
 2. Settings → Pages `main` / `/ (root)` 활성화(`status=built`, `https_enforced=true`) → `https://ss08089787-netizen.github.io/youth-savings-check-2027/` 및 모든 자산 200 OK 확인.
 3. 기존 1~6호 페이지 하단 자매 계산기 섹션에 7호 카드 추가·푸시(`cols-5` → `cols-6`, `cols-6` 규칙 추가: 모바일 1열 · 720px 2열 · 1000px 3열) — **7×6 상호 링크 클러스터 완성**. 전 7개 페이지 라이브 200 OK 확인.
+4. **2027-01-02 무관 CTA 정리·재배포**: 부가세 크몽 CTA(`#1019958`·`#992409`) 6개 앵커 + 인라인 CTA 2개 + 하단 CTA 카드 2장 제거 → 무료 연관 계산기(2호 연봉·퇴직금, 8호 주휴수당·알바 급여) + 허브 섹션으로 교체. `calc.js`의 `buildCtaUrl`을 외부 상품 ID 하드코딩 없이 기존 href에 UTM을 붙이는 범용 함수로 변경(테스트 32 갱신). 자산 캐시 쿼리 `v=20270102a`, sitemap `lastmod=2027-01-02`.
