@@ -1,9 +1,9 @@
 # 2027 청년도약계좌·청년미래적금 만기 수령액 10초 계산기
 
 무료 정적 웹앱 (순수 HTML/CSS/JS, 빌드 도구·외부 API·서버·개인정보 수집 없음). **무인 수익창고 7호**.
-**상태: 로컬 제작·단위 테스트·QA 완료 — GitHub Pages 배포는 다음 단계**
+**상태: 라이브 배포 완료 — GitHub Pages(`main` / `/ (root)`)**
 
-- 배포 예정 주소: `https://ss08089787-netizen.github.io/youth-savings-check-2027/` (canonical·OG·sitemap 모두 이 주소 기준)
+- 라이브 주소: `https://ss08089787-netizen.github.io/youth-savings-check-2027/` (canonical·OG·sitemap 모두 이 주소 기준)
 - 테마: **오션 인디고(`#4338ca`) + 앰버 골드(`#b45309`)** — 1호 블루, 2호 틸, 3호 바이올렛, 4호 오렌지, 5호 와인 로즈, 6호 포레스트 그린과 구분. 라이트/다크 모드 지원.
 - 자매 계산기(상호 링크 6개 카드 그리드):
   - 1호 `https://ss08089787-netizen.github.io/vat-check-2027/` — 2027 간이과세자 부가세 10초 계산기
@@ -12,7 +12,7 @@
   - 4호 `https://ss08089787-netizen.github.io/unemployment-check-2027/` — 2027 실업급여 10초 계산기
   - 5호 `https://ss08089787-netizen.github.io/yearend-tax-check-2027/` — 2027 연말정산 카드·월세 공제 10초 계산기
   - 6호 `https://ss08089787-netizen.github.io/loan-dsr-check-2027/` — 2027 대출 이자·스트레스 DSR 10초 계산기
-  - (1~6호 페이지에 7호 역링크 카드를 다는 작업은 배포 단계에서 진행 — 아직 없음)
+  - 1~6호 페이지에도 7호 역링크 카드 추가·배포 완료 → **7×6 상호 링크 클러스터** 완성.
 
 ## 만든 것
 
@@ -122,7 +122,7 @@
 | `favicon.svg`, `apple-touch-icon.png` | 아이콘 |
 | `sitemap.xml`, `robots.txt`, `.nojekyll` | SEO·GitHub Pages |
 
-## 다음 단계 (배포 — 이번 작업 범위 밖)
-1. `@ss08089787-netizen/youth-savings-check-2027` public 저장소 생성 → 이 폴더 내용 푸시 → Settings → Pages(`main` / `/ (root)`) 활성화.
-2. `https://ss08089787-netizen.github.io/youth-savings-check-2027/` 및 모든 자산 200 OK 확인.
-3. 기존 1~6호 페이지 하단 자매 계산기 섹션에 7호 역링크 카드 추가·푸시(7×6 상호 링크 클러스터 완성).
+## 배포 기록 (2027-01-01)
+1. `@ss08089787-netizen/youth-savings-check-2027` **public** 저장소 생성(GitHub 웹 UI `github.com/new`) → 이 폴더 내용 푸시(`main`).
+2. Settings → Pages `main` / `/ (root)` 활성화(`status=built`, `https_enforced=true`) → `https://ss08089787-netizen.github.io/youth-savings-check-2027/` 및 모든 자산 200 OK 확인.
+3. 기존 1~6호 페이지 하단 자매 계산기 섹션에 7호 카드 추가·푸시(`cols-5` → `cols-6`, `cols-6` 규칙 추가: 모바일 1열 · 720px 2열 · 1000px 3열) — **7×6 상호 링크 클러스터 완성**. 전 7개 페이지 라이브 200 OK 확인.
